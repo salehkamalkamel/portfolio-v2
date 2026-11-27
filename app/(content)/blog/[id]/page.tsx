@@ -1,5 +1,5 @@
 import { Calendar, MessageCircle } from "lucide-react";
-import { getPostById, getPosts } from "@/server/blog-actions";
+import { getPostById, getPostBySlug, getPosts } from "@/server/blog-actions";
 
 import BlogPostContent from "@/components/blog/blog-content";
 import { AIFeaturesPanel } from "@/components/ai-features-panel";
@@ -27,8 +27,7 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  const postId = id?.split("__")[1];
-  const post = await getPostById(postId);
+  const post = await getPostBySlug(id);
   if (!post) return { title: "Post Not Found" };
 
   return {
@@ -56,8 +55,10 @@ export default async function BlogPostPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const postId = id?.split("__")[1];
-  const post = await getPostById(postId);
+  // const postId = id?.split("__")[1];
+  // changed the way I am using for fetching post instead of fetching it based on the ID
+  // a very important not I haven't added an edge case in the case of creating two posts with the same title because slug is generated based on the title and the ID so if two posts have the same title then the slug will be the same and it will fetch the first post with that slug which is not ideal but I will fix this later by adding a unique constraint on the title field in the database and also by adding a check in the create post function to check if a post with the same title already exists and if it does then I will throw an error and not allow the user to create a post with the same title.
+  const post = await getPostBySlug(id);
 
   if (!post) return notFound();
 
