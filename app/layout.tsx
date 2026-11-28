@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import Header from "@/components/header";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
+import { GoogleAnalytics } from "@next/third-parties/google";
 
 const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
@@ -40,6 +41,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
   return (
     <html lang="en" className="dark">
       <body className={`font-sans antialiased scroll-smooth`}>
@@ -48,6 +50,7 @@ export default function RootLayout({
         {children}
         <Analytics />
         <Toaster />
+        {gaId && <GoogleAnalytics gaId={gaId} />}
       </body>
     </html>
   );

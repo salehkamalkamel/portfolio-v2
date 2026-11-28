@@ -3,6 +3,7 @@ import { Github, ExternalLink, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getProjectById, getProjects } from "@/server/projects-actions";
 import Image from "next/image";
+
 export async function generateStaticParams() {
   const projects = await getProjects();
   return projects.map((project) => {
@@ -11,6 +12,41 @@ export async function generateStaticParams() {
     };
   });
 }
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const projectId = id.split("__")[1];
+  const project = await getProjectById(projectId);
+  if (!project) {
+    return {
+      title: "Project Not Found",
+      description: "The requested project could not be found.",
+    };
+  }
+
+  return {
+    title: project.title,
+    description: project.description,
+    alternates: { canonical: `/projects/${id}` },
+    openGraph: {
+      title: project.title,
+      description: project.description,
+      url: `/projects/${id}`,
+      images: [
+        {
+          url: project.thumbnailUrl || "",
+          width: 1200,
+          height: 630,
+        },
+      ],
+    },
+  };
+}
+
 export default async function ProjectPage({
   params,
 }: {

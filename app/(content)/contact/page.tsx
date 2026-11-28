@@ -11,6 +11,7 @@ import {
   Phone,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { sendGAEvent } from "@next/third-parties/google";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -23,7 +24,7 @@ export default function ContactPage() {
   const [loading, setLoading] = useState(false);
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -49,7 +50,10 @@ export default function ContactPage() {
 
       setSubmitted(true);
       setFormData({ name: "", email: "", subject: "", message: "" });
-
+      sendGAEvent("event", "generate_lead", {
+        form_location: "contact_section",
+        lead_type: "portfolio_inquiry",
+      });
       setTimeout(() => setSubmitted(false), 5000);
     } catch (err) {
       alert("Failed to send message. Try again later.");
