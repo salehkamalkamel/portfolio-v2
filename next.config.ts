@@ -5,8 +5,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        source:
-          "/blog/(:slug)__([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})",
+        source: "/blog/:slug([^/]+)__:id",
         destination: "/blog/:slug",
         permanent: true,
       },
