@@ -1,12 +1,12 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: "/admin/", // Hide admin or private routes
+      disallow: ["/admin/", "/api/"],
     },
-    sitemap: "https://saleh-kamal.blog//sitemap.xml",
+    sitemap: "https://saleh-kamal.blog/sitemap.xml",
   };
 }
