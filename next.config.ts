@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source:
-          "/blog/:slug__([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})",
+          "/blog/(:slug)__([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})",
         destination: "/blog/:slug",
         permanent: true,
       },
